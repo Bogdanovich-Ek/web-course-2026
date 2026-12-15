@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zen-Money — Лабораторная 10–11</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1 class="app__title">Zen-Money</h1>
+
+      <section class="card summary" id="summary" aria-label="Сводка"></section>
+
+      <section class="card">
+        <h2>Фильтры (выполняются на сервере в SQL)</h2>
+        <form id="filters-form" class="filters-form">
+          <label>Тип
+            <select id="filter-type">
+              <option value="">Все</option>
+              <option value="income">Доходы</option>
+              <option value="expense">Расходы</option>
+            </select>
+          </label>
+          <label>Категория
+            <select id="filter-category">
+              <option value="">Все</option>
+            </select>
+          </label>
+          <label>С даты
+            <input type="date" id="filter-from" />
+          </label>
+          <label>По дату
+            <input type="date" id="filter-to" />
+          </label>
+          <div class="filters-form__buttons">
+            <button type="submit">Применить</button>
+            <button type="button" id="filters-reset">Сбросить</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Операции</h2>
+        <div class="error" id="error" hidden></div>
+        <ul class="operations" id="operations"></ul>
+      </section>
+
+      <section class="card">
+        <h2 id="transaction-form-title">Новая операция</h2>
+        <form id="transaction-form" class="transaction-form">
+          <label>Сумма
+            <input type="number" id="tx-amount" step="0.01" min="0.01" placeholder="100.00" />
+          </label>
+          <label>Тип
+            <select id="tx-type">
+              <option value="expense">Расход</option>
+              <option value="income">Доход</option>
+            </select>
+          </label>
+          <label>Категория
+            <select id="tx-category"></select>
+          </label>
+          <label>Дата
+            <input type="date" id="tx-date" />
+          </label>
+          <label>Комментарий
+            <input type="text" id="tx-comment" placeholder="необязательно" />
+          </label>
+          <div class="transaction-form__buttons">
+            <button type="submit" id="tx-submit">Добавить</button>
+            <button type="button" id="tx-cancel" hidden>Отменить редактирование</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Категории</h2>
+        <ul class="categories" id="categories"></ul>
+        <form id="category-form" class="category-form">
+          <label>Название
+            <input type="text" id="category-name" placeholder="Например: Книги" />
+          </label>
+          <label>Тип
+            <select id="category-type">
+              <option value="expense">Расход</option>
+              <option value="income">Доход</option>
+            </select>
+          </label>
+          <button type="submit">Добавить категорию</button>
+        </form>
+      </section>
+    </main>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
