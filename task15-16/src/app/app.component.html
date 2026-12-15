@@ -1,0 +1,51 @@
+<main class="app">
+  <h1>Список задач</h1>
+
+  <p class="stats">
+    Всего: {{ total }}, Осталось: {{ remainingCount }}, Выполнено: {{ doneCount }}
+  </p>
+
+  <form class="todo-form" (ngSubmit)="addTodo()">
+    <input
+      type="text"
+      name="newTodoText"
+      [(ngModel)]="newTodoText"
+      placeholder="Что нужно сделать?"
+    />
+    <select name="newTodoCompleted" [(ngModel)]="newTodoCompleted">
+      <option [ngValue]="false">Невыполненная</option>
+      <option [ngValue]="true">Выполненная</option>
+    </select>
+    <button type="submit">Добавить</button>
+  </form>
+
+  <div class="filters">
+    <button
+      *ngFor="let f of filters"
+      type="button"
+      [class.active]="filter === f.id"
+      (click)="filter = f.id"
+    >
+      {{ f.label }}
+    </button>
+  </div>
+
+  <p *ngIf="visibleTodos.length === 0" class="empty">Задач нет</p>
+
+  <ul class="todo-list">
+    <li
+      *ngFor="let todo of visibleTodos"
+      [class.done]="todo.completed"
+    >
+      <label>
+        <input
+          type="checkbox"
+          [checked]="todo.completed"
+          (change)="toggle(todo.id)"
+        />
+        <span>{{ todo.text }}</span>
+      </label>
+      <button type="button" class="delete" (click)="remove(todo.id)">Удалить</button>
+    </li>
+  </ul>
+</main>
