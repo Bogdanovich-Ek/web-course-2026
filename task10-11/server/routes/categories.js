@@ -12,6 +12,24 @@ router.get('/', (req, res) => {
         res.status(500).json({ error: `Внутренняя ошибка сервера: ${err.message}` });
     }
 });
+router.get('/:id', (req, res) => {
+    try {
+        const id = Number(req.params.id);
+        if (!Number.isInteger(id)) {
+            return res.status(400).json({ error: 'id должен быть числом' });
+        }
+        const category = db
+            .prepare('SELECT * FROM categories WHERE id = ?')
+            .get(id);
+        if (!category) {
+            return res.status(404).json({ error: `Категория с id=${id} не найдена` });
+        }
+        res.json(category);
+    }
+    catch (err) {
+        res.status(500).json({ error: `Внутренняя ошибка сервера: ${err.message}` });
+    }
+});
 router.post('/', (req, res) => {
     try {
         const { name, type } = req.body ?? {};
