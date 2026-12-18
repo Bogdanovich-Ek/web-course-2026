@@ -60,3 +60,6 @@ export function deleteTransaction(id) {
     const info = db.prepare('DELETE FROM transactions WHERE id = ?').run(id);
     return info.changes > 0;
 }
+export function getCategoryById(id) {
+    return db.prepare('SELECT * FROM categories WHERE id = ?').get(id);
+}
