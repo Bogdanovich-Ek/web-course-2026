@@ -1,0 +1,23 @@
+.card {
+    margin: 0 0 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+    background: #ffffff;
+}
+img {
+    width: 100%;
+    display: block;
+}
+figcaption {
+    padding: 12px;
+}
+h2 {
+    margin: 0 0 6px;
+    font-size: 18px;
+}
+p {
+    margin: 0;
+    color: #64748b;
+}

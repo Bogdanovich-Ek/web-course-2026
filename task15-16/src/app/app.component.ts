@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TodoService } from './todo.service';
 import { Todo, FilterId } from './todo.model';
+import { ImageCardComponent } from './image-card/image-card.component';
 interface FilterOption {
     id: FilterId;
     label: string;
@@ -10,7 +11,7 @@ interface FilterOption {
 @Component({
     selector: 'app-root',
     standalone: true,
-    imports: [CommonModule, FormsModule],
+    imports: [CommonModule, FormsModule, ImageCardComponent],
     templateUrl: './app.component.html',
     styleUrl: './app.component.css',
 })
